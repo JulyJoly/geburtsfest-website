@@ -248,9 +248,16 @@ export default async function Page({
       {/* MANIFESTO */}
 
       <section className="section centered manifesto">
-        <h2>{t.manifesto}</h2>
+        <h2>
+          <Link href={`/${locale}/about`} style={{ color: "inherit", textDecoration: "none" }}>
+            {t.manifesto}
+          </Link>
+        </h2>
         <p>{t.manifestoText}</p>
         <p className="closing-line">{t.closing}</p>
+        <Link className="gf-primary-button" href={`/${locale}/about`} style={{ marginTop: 28 }}>
+          {locale === "en" ? "READ OUR MANIFESTO" : "UNSER MANIFEST LESEN"}
+        </Link>
       </section>
 
       {/* PREVIOUS EVENT */}
