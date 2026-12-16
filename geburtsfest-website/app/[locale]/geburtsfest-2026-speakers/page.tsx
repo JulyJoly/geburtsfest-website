@@ -7,7 +7,7 @@ type Speaker = {
   role: string;
   image: string;
   website?: string;
-  instagram?: string;
+  instagram?: string[];
   logo?: string;
   video?: {
     id: string;
@@ -23,7 +23,7 @@ const speakers: Speaker[] = [
     role: "MIDWIFE",
     image: "/natalie-schunko.jpg",
     website: "https://hebamme-natalie.li/ueber-mich/",
-    instagram: "https://www.instagram.com/partnernatalie/",
+    instagram: ["partnernatalie"],
     logo: "/natalie-schunko-logo.png",
     video: {
       id: "xu9F17W83Tc",
@@ -43,7 +43,7 @@ const speakers: Speaker[] = [
     role: "ARCHITECT",
     image: "/monja-kroetz.jpeg",
     website: "https://geburtskultur.com/de",
-    instagram: "https://www.instagram.com/ig_geburtskultur_az/",
+    instagram: ["ig_geburtskultur_az"],
     logo: "/geburtskultur-logo.png",
     paragraphs: [
       "I am an architect with a passion for the salutogenic potential of ecological building. I am fascinated by the ways in which spaces can influence health and well-being.",
@@ -67,6 +67,7 @@ const speakers: Speaker[] = [
     name: "Laura Ospelt",
     role: "DOULA",
     image: "/lauraospelt.jpeg",
+    instagram: ["l_aura", "lebenskraft.li"],
     paragraphs: [
       "For me, becoming a mother is not an event, but a transition — one of the greatest transitions we experience in life. You enter it as a woman. You emerge as a mother. And in between lie entire worlds.",
       "I hold space for you through these worlds: with knowledge, with trust in the physiological process of birth — and with the deep belief that every woman has the right to take responsibility for her own birth.",
@@ -78,6 +79,7 @@ const speakers: Speaker[] = [
     name: "Lisa Allmayer",
     role: "BIRTH KEEPER",
     image: "/lisamayer.jpeg",
+    instagram: ["cosmic_light_dancer"],
     paragraphs: [
       "A birthkeeper by conviction – with deep trust in the female body and in the wisdom of nature.",
       "I have given birth to two children in freebirth. These experiences showed me how wide the range of normal truly is – and what can unfold when a birth is left undisturbed and a woman trusts her body.",
@@ -98,6 +100,38 @@ const speakers: Speaker[] = [
     ]
   }
 ];
+
+function InstagramIcon() {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect
+        x="2"
+        y="2"
+        width="20"
+        height="20"
+        rx="6"
+      />
+      <circle cx="12" cy="12" r="4" />
+      <circle
+        cx="18"
+        cy="6"
+        r="1"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
 
 export default async function Speakers2026Page({
   params
@@ -139,7 +173,7 @@ export default async function Speakers2026Page({
               {/* WEBSITE, INSTAGRAM AND LOGO */}
 
               {(speaker.website ||
-                speaker.instagram ||
+                speaker.instagram?.length ||
                 speaker.logo) && (
                 <div className="speaker-links">
 
@@ -154,43 +188,25 @@ export default async function Speakers2026Page({
                     </a>
                   )}
 
-                  {speaker.instagram && (
+                  {speaker.instagram?.map((username) => (
                     <a
-                      href={speaker.instagram}
+                      key={username}
+                      href={`https://www.instagram.com/${username}/`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="speaker-instagram"
-                      aria-label={`${speaker.name} Instagram`}
+                      aria-label={`${speaker.name} Instagram: @${username}`}
+                      title={`@${username}`}
                     >
-                      <svg
-                        width="26"
-                        height="26"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect
-                          x="2"
-                          y="2"
-                          width="20"
-                          height="20"
-                          rx="6"
-                        />
-                        <circle cx="12" cy="12" r="4" />
-                        <circle
-                          cx="18"
-                          cy="6"
-                          r="1"
-                          fill="currentColor"
-                          stroke="none"
-                        />
-                      </svg>
+                      <InstagramIcon />
+
+                      {!speaker.website && (
+                        <span className="instagram-username">
+                          @{username}
+                        </span>
+                      )}
                     </a>
-                  )}
+                  ))}
 
                   {speaker.logo && (
                     <div className="speaker-logo-container">
@@ -395,15 +411,28 @@ export default async function Speakers2026Page({
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          gap: 9px;
           color: #ff0080;
           text-decoration: none;
           padding: 8px;
           transition: opacity 0.2s ease;
         }
 
+        .speaker-instagram svg {
+          flex-shrink: 0;
+        }
+
         .speaker-instagram:hover {
           opacity: 0.65;
         }
+
+        .instagram-username {
+          font-size: 14px;
+          color: #303b4d;
+          overflow-wrap: anywhere;
+        }
+
+        /* PROFESSIONAL LOGOS */
 
         .speaker-logo-container {
           margin-left: auto;
@@ -415,6 +444,7 @@ export default async function Speakers2026Page({
 
         .speaker-logo-container a {
           display: block;
+          background: transparent;
         }
 
         .speaker-logo {
@@ -435,6 +465,10 @@ export default async function Speakers2026Page({
         #natalie-schunko .speaker-logo {
           max-width: 125px;
           max-height: 110px;
+        }
+
+        #monja-kroetz .speaker-logo-container {
+          mix-blend-mode: multiply;
         }
 
         #monja-kroetz .speaker-logo {
@@ -558,6 +592,10 @@ export default async function Speakers2026Page({
 
           .speaker-logo-container {
             margin-left: auto;
+          }
+
+          .instagram-username {
+            font-size: 13px;
           }
 
           #natalie-schunko .speaker-logo {
