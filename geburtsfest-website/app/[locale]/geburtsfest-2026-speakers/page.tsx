@@ -1,8 +1,17 @@
+
+import { Fragment } from "react";
+import { notFound } from "next/navigation";
+
 const speakers = [
   {
     name: "Natalie Schunko",
     role: "MIDWIFE",
     image: "/natalie-schunko.jpg",
+    video: {
+      id: "xu9F17W83Tc",
+      titleEn: "Traditional Midwifery",
+      titleDe: "Traditionelle Hebammenkunst"
+    },
     paragraphs: [
       "I’m Natalie.",
       "A midwife by passion, with a deep connection to nature.",
@@ -67,26 +76,94 @@ const speakers = [
   }
 ];
 
-export default function Speakers2026Page() {
+export default async function Speakers2026Page({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  if (locale !== "en" && locale !== "de") {
+    notFound();
+  }
+
   return (
     <main className="speakers-page">
       {speakers.map((speaker, index) => (
-        <section
-          key={speaker.name}
-          className={`speaker-section ${index % 2 ? "reverse" : ""}`}
-        >
-          <div className="speaker-image">
-            <img src={speaker.image} alt={speaker.name} />
-          </div>
+        <Fragment key={speaker.name}>
 
-          <div className="speaker-content">
-            <h1>{speaker.name}</h1>
-            <h2>{speaker.role}</h2>
-            {speaker.paragraphs.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-        </section>
+          <section
+            id={speaker.name.toLowerCase().replace(/\s+/g, "-")}
+            className={`speaker-section ${
+              index % 2 ? "reverse" : ""
+            }`}
+          >
+            <div className="speaker-image">
+              <img
+                src={speaker.image}
+                alt={speaker.name}
+              />
+            </div>
+
+            <div className="speaker-content">
+              <h1>{speaker.name}</h1>
+              <h2>{speaker.role}</h2>
+
+              {speaker.paragraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+
+          {speaker.video && (
+            <section className="speaker-video-section">
+
+              <span className="video-eyebrow">
+                GEBURTSFEST 2026
+              </span>
+
+              <h2>
+                {locale === "de"
+                  ? speaker.video.titleDe
+                  : speaker.video.titleEn}
+              </h2>
+
+              <p className="video-subtitle">
+                {locale === "de"
+                  ? `Vortrag mit ${speaker.name}`
+                  : `A talk with ${speaker.name}`}
+              </p>
+
+              <div className="speaker-video-container">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${speaker.video.id}`}
+                  title={
+                    locale === "de"
+                      ? speaker.video.titleDe
+                      : speaker.video.titleEn
+                  }
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+
+              <a
+                className="youtube-link"
+                href={`https://www.youtube.com/watch?v=${speaker.video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {locale === "de"
+                  ? "Auf YouTube ansehen"
+                  : "Watch on YouTube"}
+              </a>
+
+            </section>
+          )}
+
+        </Fragment>
       ))}
 
       <style>{`
@@ -100,9 +177,10 @@ export default function Speakers2026Page() {
           grid-template-columns: 1fr 1fr;
           min-height: 650px;
           background: #eaf6fc;
+          scroll-margin-top: 30px;
         }
 
-        .speaker-section:nth-child(even) {
+        .speaker-section.reverse {
           background: #f8fafc;
         }
 
@@ -158,6 +236,71 @@ export default function Speakers2026Page() {
           order: 1;
         }
 
+        .speaker-video-section {
+          padding: 80px 7%;
+          background: #eaf6fc;
+          text-align: center;
+        }
+
+        .video-eyebrow {
+          display: block;
+          font-size: 13px;
+          letter-spacing: 3px;
+          color: #3389d3;
+          margin-bottom: 20px;
+        }
+
+        .speaker-video-section h2 {
+          font-family: Georgia, serif;
+          font-size: clamp(30px, 4vw, 54px);
+          font-weight: normal;
+          line-height: 1.2;
+          color: #303b4d;
+          margin: 0 0 16px;
+        }
+
+        .video-subtitle {
+          font-size: 18px;
+          color: #303b4d;
+          margin: 0 0 35px;
+        }
+
+        .speaker-video-container {
+          position: relative;
+          width: 100%;
+          max-width: 960px;
+          aspect-ratio: 16 / 9;
+          margin: 0 auto;
+          overflow: hidden;
+          background: #000;
+        }
+
+        .speaker-video-container iframe {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+
+        .youtube-link {
+          display: inline-block;
+          margin-top: 28px;
+          color: #3389d3;
+          font-size: 15px;
+          text-decoration: none;
+          border: 1px solid #3389d3;
+          border-radius: 50px;
+          padding: 12px 26px;
+          transition: background 0.2s ease,
+                      color 0.2s ease;
+        }
+
+        .youtube-link:hover {
+          background: #3389d3;
+          color: #fff;
+        }
+
         @media (max-width: 800px) {
           .speaker-section {
             grid-template-columns: 1fr;
@@ -182,6 +325,15 @@ export default function Speakers2026Page() {
 
           .speaker-content p {
             font-size: 16px;
+          }
+
+          .speaker-video-section {
+            padding: 50px 5%;
+          }
+
+          .video-subtitle {
+            font-size: 16px;
+            margin-bottom: 25px;
           }
         }
       `}</style>
