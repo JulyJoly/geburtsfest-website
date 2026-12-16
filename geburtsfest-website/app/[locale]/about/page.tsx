@@ -128,42 +128,48 @@ export default async function AboutPage({
 
   return (
     <main>
-      <section className="section centered manifesto">
+
+      {/* OUR MANIFESTO */}
+
+      <section
+        id="manifesto"
+        className="section centered manifesto gf-about-manifesto"
+      >
         <h1>{t.manifesto}</h1>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
-            gap: "48px",
-            alignItems: "center",
-            marginTop: "60px",
-          }}
-        >
-          <div>
-            {t.manifestoLines.map((line, index) => (
-              <p key={index} style={{ margin: "8px 0" }}>
-                {line}
-              </p>
-            ))}
-          </div>
+        <div className="gf-manifesto-text">
+          {t.manifestoLines.map((line, index) => (
+            <p
+              key={index}
+              className={
+                index === t.manifestoLines.length - 1
+                  ? "gf-manifesto-closing"
+                  : ""
+              }
+            >
+              {line}
+            </p>
+          ))}
+        </div>
 
-          <div style={{ textAlign: "center" }}>
-            <Image
-              src="/logo.webp"
-              alt="GeburtsFest logo"
-              width={350}
-              height={350}
-              style={{
-                width: "100%",
-                maxWidth: "350px",
-                height: "auto",
-                margin: "auto",
-              }}
-            />
-          </div>
+        <div className="gf-manifesto-logo">
+          <Image
+            src="/logo.webp"
+            alt="GeburtsFest logo"
+            width={120}
+            height={120}
+            style={{
+              display: "block",
+              width: "120px",
+              maxWidth: "100%",
+              height: "auto",
+              margin: "0 auto",
+            }}
+          />
         </div>
       </section>
+
+      {/* OUR STORY */}
 
       <section className="section split blue">
         <div>
@@ -195,6 +201,8 @@ export default async function AboutPage({
         />
       </section>
 
+      {/* OUR VALUES */}
+
       <section className="section centered">
         <h2>{t.choiceTitle}</h2>
 
@@ -215,6 +223,89 @@ export default async function AboutPage({
           ))}
         </div>
       </section>
+
+      {/* MANIFESTO DESIGN */}
+
+      <style>{`
+        .gf-about-manifesto {
+          display: block;
+          text-align: center;
+          background: #f7f8fa;
+          color: #303b4d;
+          padding: 85px 7%;
+          scroll-margin-top: 30px;
+        }
+
+        .gf-about-manifesto h1 {
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(42px, 5vw, 76px);
+          font-weight: normal;
+          line-height: 1.15;
+          color: #303b4d;
+          margin: 0 0 55px;
+          text-align: center;
+        }
+
+        .gf-manifesto-text {
+          display: block;
+          width: 100%;
+          max-width: 850px;
+          margin: 0 auto;
+          text-align: center;
+        }
+
+        .gf-manifesto-text p {
+          font-size: 18px;
+          font-weight: normal;
+          line-height: 1.7;
+          margin: 0 auto 12px;
+          text-align: center;
+          color: #303b4d;
+        }
+
+        .gf-manifesto-text p:nth-child(5),
+        .gf-manifesto-text p:nth-child(9),
+        .gf-manifesto-text p:nth-child(14),
+        .gf-manifesto-text p:nth-child(17),
+        .gf-manifesto-text p:nth-child(21) {
+          margin-bottom: 32px;
+        }
+
+        .gf-manifesto-text p.gf-manifesto-closing {
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(24px, 3vw, 34px);
+          line-height: 1.4;
+          margin-top: 45px;
+          margin-bottom: 0;
+        }
+
+        .gf-manifesto-logo {
+          display: block;
+          width: 120px;
+          margin: 45px auto 0;
+          mix-blend-mode: multiply;
+        }
+
+        @media (max-width: 700px) {
+          .gf-about-manifesto {
+            padding: 55px 7%;
+          }
+
+          .gf-about-manifesto h1 {
+            font-size: 42px;
+            margin-bottom: 35px;
+          }
+
+          .gf-manifesto-text p {
+            font-size: 16px;
+            line-height: 1.7;
+          }
+
+          .gf-manifesto-logo {
+            margin-top: 35px;
+          }
+        }
+      `}</style>
     </main>
   );
 }
