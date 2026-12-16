@@ -2,11 +2,29 @@
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
 
-const speakers = [
+type Speaker = {
+  name: string;
+  role: string;
+  image: string;
+  website?: string;
+  instagram?: string;
+  logo?: string;
+  video?: {
+    id: string;
+    titleEn: string;
+    titleDe: string;
+  };
+  paragraphs: string[];
+};
+
+const speakers: Speaker[] = [
   {
     name: "Natalie Schunko",
     role: "MIDWIFE",
     image: "/natalie-schunko.jpg",
+    website: "https://hebamme-natalie.li/ueber-mich/",
+    instagram: "https://www.instagram.com/partnernatalie/",
+    logo: "/natalie-schunko-logo.png",
     video: {
       id: "xu9F17W83Tc",
       titleEn: "Traditional Midwifery",
@@ -24,19 +42,24 @@ const speakers = [
     name: "Monja Kroetz",
     role: "ARCHITECT",
     image: "/monja-kroetz.jpeg",
+    website: "https://geburtskultur.com/de",
+    instagram: "https://www.instagram.com/ig_geburtskultur_az/",
+    logo: "/geburtskultur-logo.png",
     paragraphs: [
       "I am an architect with a passion for the salutogenic potential of ecological building. I am fascinated by the ways in which spaces can influence health and well-being.",
       "Through hands-on construction work and craftsmanship using remarkable natural materials such as wood, reed, lime, ceramics, and especially clay, I developed a deep appreciation for their unique qualities and their positive impact on people and places.",
-      "Today, I am part of IG Geburtskultur, an initiative of professionals from diverse disciplines working in the field of childbirth. Together, we are committed to fostering a mindful, contemporary, and self-determined birth culture."
+      "Today, I am part of IG Geburtskultur, an initiative of professionals from diverse disciplines working in the field of childbirth. Together, we are committed to fostering a mindful, contemporary, and self-determined birth culture. We are developing safe and nurturing environments for birth and creating new choices for families through the establishment of birth centres."
     ]
   },
   {
     name: "Christian Reuter",
     role: "GERMAN NEW MEDICINE & AURA SURGERY PRACTITIONER",
     image: "/christian-reuter.webp",
+    website: "https://www.sport-praxis.fit/en/",
+    logo: "/stratos-logo.png",
     paragraphs: [
-      "Alongside my scientific education (M.Sc. in Food and Biotechnology), I have spent many years exploring a wide range of complementary and spiritual approaches.",
-      "At the heart of my work is the question of how deeply unconscious patterns shape our lives. I am fascinated by the fears, beliefs and karmic patterns that we often unconsciously inherit from our own life experiences and those of previous generations.",
+      "Alongside my scientific education (M.Sc. in Food and Biotechnology), I have spent many years exploring a wide range of complementary and spiritual approaches. These include micronutrient therapy, amazinGRACE Master Healing, aura surgery and German New Medicine.",
+      "At the heart of my work is the question of how deeply unconscious patterns shape our lives. I am fascinated by the fears, beliefs and karmic patterns that we often unconsciously inherit from our own life experiences and those of our ancestors — and how we may, in turn, pass them on to the next generation.",
       "I believe that a deeper understanding of these connections can open new pathways to recognizing and releasing old patterns, allowing future generations to grow with greater freedom."
     ]
   },
@@ -112,8 +135,95 @@ export default async function Speakers2026Page({
               {speaker.paragraphs.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
+
+              {/* WEBSITE, INSTAGRAM AND LOGO */}
+
+              {(speaker.website ||
+                speaker.instagram ||
+                speaker.logo) && (
+                <div className="speaker-links">
+
+                  {speaker.website && (
+                    <a
+                      href={speaker.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="speaker-website-button"
+                    >
+                      WEBSITE
+                    </a>
+                  )}
+
+                  {speaker.instagram && (
+                    <a
+                      href={speaker.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="speaker-instagram"
+                      aria-label={`${speaker.name} Instagram`}
+                    >
+                      <svg
+                        width="26"
+                        height="26"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="2"
+                          y="2"
+                          width="20"
+                          height="20"
+                          rx="6"
+                        />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle
+                          cx="18"
+                          cy="6"
+                          r="1"
+                          fill="currentColor"
+                          stroke="none"
+                        />
+                      </svg>
+                    </a>
+                  )}
+
+                  {speaker.logo && (
+                    <div className="speaker-logo-container">
+                      {speaker.website ? (
+                        <a
+                          href={speaker.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${speaker.name} website`}
+                        >
+                          <img
+                            src={speaker.logo}
+                            alt={`${speaker.name} professional logo`}
+                            className="speaker-logo"
+                          />
+                        </a>
+                      ) : (
+                        <img
+                          src={speaker.logo}
+                          alt={`${speaker.name} professional logo`}
+                          className="speaker-logo"
+                        />
+                      )}
+                    </div>
+                  )}
+
+                </div>
+              )}
+
             </div>
           </section>
+
+          {/* CONFERENCE VIDEO */}
 
           {speaker.video && (
             <section className="speaker-video-section">
@@ -176,12 +286,12 @@ export default async function Speakers2026Page({
           display: grid;
           grid-template-columns: 1fr 1fr;
           min-height: 650px;
-          background: #eaf6fc;
+          background: #f8fafc;
           scroll-margin-top: 30px;
         }
 
         .speaker-section.reverse {
-          background: #f8fafc;
+          background: #eaf6fc;
         }
 
         .speaker-image {
@@ -202,6 +312,7 @@ export default async function Speakers2026Page({
           display: flex;
           flex-direction: column;
           justify-content: center;
+          min-width: 0;
         }
 
         .speaker-content h1 {
@@ -235,6 +346,112 @@ export default async function Speakers2026Page({
         .speaker-section.reverse .speaker-content {
           order: 1;
         }
+
+        /* WEBSITE AND SOCIAL LINKS */
+
+        .speaker-links {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 24px;
+          margin-top: 12px;
+          width: 100%;
+        }
+
+        .speaker-website-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 13px 28px;
+          border-radius: 50px;
+          background: #307fc2;
+          border: 1px solid #307fc2;
+          color: #ffffff;
+          font-size: 14px;
+          font-weight: normal;
+          text-decoration: none;
+          transition: background 0.2s ease,
+                      color 0.2s ease;
+        }
+
+        .speaker-website-button:hover {
+          background: #246aa6;
+          color: #ffffff;
+        }
+
+        .speaker-section.reverse
+        .speaker-website-button {
+          background: transparent;
+          color: #307fc2;
+        }
+
+        .speaker-section.reverse
+        .speaker-website-button:hover {
+          background: #307fc2;
+          color: #ffffff;
+        }
+
+        .speaker-instagram {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: #ff0080;
+          text-decoration: none;
+          padding: 8px;
+          transition: opacity 0.2s ease;
+        }
+
+        .speaker-instagram:hover {
+          opacity: 0.65;
+        }
+
+        .speaker-logo-container {
+          margin-left: auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          max-width: 180px;
+        }
+
+        .speaker-logo-container a {
+          display: block;
+        }
+
+        .speaker-logo {
+          display: block;
+          width: auto;
+          height: auto;
+          max-width: 180px;
+          max-height: 100px;
+          object-fit: contain;
+          transition: opacity 0.2s ease;
+        }
+
+        .speaker-logo-container a:hover
+        .speaker-logo {
+          opacity: 0.75;
+        }
+
+        #natalie-schunko .speaker-logo {
+          max-width: 125px;
+          max-height: 110px;
+        }
+
+        #monja-kroetz .speaker-logo {
+          max-width: 105px;
+          max-height: 105px;
+        }
+
+        #christian-reuter .speaker-logo {
+          max-width: 210px;
+          max-height: 90px;
+        }
+
+        #christian-reuter .speaker-logo-container {
+          max-width: 210px;
+        }
+
+        /* CONFERENCE VIDEO */
 
         .speaker-video-section {
           padding: 80px 7%;
@@ -301,6 +518,8 @@ export default async function Speakers2026Page({
           color: #fff;
         }
 
+        /* MOBILE VERSION */
+
         @media (max-width: 800px) {
           .speaker-section {
             grid-template-columns: 1fr;
@@ -325,6 +544,35 @@ export default async function Speakers2026Page({
 
           .speaker-content p {
             font-size: 16px;
+          }
+
+          .speaker-links {
+            gap: 16px;
+            margin-top: 18px;
+          }
+
+          .speaker-website-button {
+            padding: 11px 22px;
+            font-size: 13px;
+          }
+
+          .speaker-logo-container {
+            margin-left: auto;
+          }
+
+          #natalie-schunko .speaker-logo {
+            max-width: 90px;
+            max-height: 85px;
+          }
+
+          #monja-kroetz .speaker-logo {
+            max-width: 85px;
+            max-height: 85px;
+          }
+
+          #christian-reuter .speaker-logo {
+            max-width: 155px;
+            max-height: 75px;
           }
 
           .speaker-video-section {
